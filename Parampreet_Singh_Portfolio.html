@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parampreet Singh — Data Analyst</title>
+<meta name="description" content="Parampreet Singh — Data Analyst. Python, SQL, EDA, dashboards and predictive modelling." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ Minimalist luxury ============ */
+:root{
+  --ivory:#f7f5f0;
+  --paper:#ffffff;
+  --ink:#1a1815;
+  --ink-soft:#6e6858;
+  --gold:#a8894e;
+  --gold-dark:#8a6e3a;
+  --line:#e6e2d6;
+  --line-dark:#d8d2c2;
+  --charcoal:#14120f;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.75;font-size:16px;font-weight:300;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);line-height:1.18;font-weight:500}
+a{color:var(--gold-dark);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--gold)}
+img,svg{max-width:100%;display:block}
+.container{max-width:1040px;margin:0 auto;padding:0 30px}
+::selection{background:#ece4d2;color:var(--ink)}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--ivory)}
+::-webkit-scrollbar-thumb{background:#d4cdbb;border-radius:6px;border:2px solid var(--ivory)}
+
+/* ---------- Hairline rule ---------- */
+.rule{width:44px;height:1px;background:var(--gold)}
+.rule.center{margin:0 auto}
+.rule.light{background:rgba(168,137,78,.7)}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(247,245,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;height:82px}
+.brand{display:flex;align-items:center;gap:16px;cursor:pointer;background:none;border:none;font-family:inherit}
+.brand-mark{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:2px;color:var(--gold-dark);border:1px solid var(--gold);padding:9px 13px;flex:none;background:transparent}
+.brand-name{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600;line-height:1.1;text-align:left;letter-spacing:.3px}
+.brand-role{font-size:10px;color:var(--ink-soft);letter-spacing:3.2px;text-transform:uppercase;margin-top:4px;text-align:left;font-weight:400}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:12px;color:var(--ink-soft);font-weight:400;letter-spacing:2.6px;padding:10px 0;border-bottom:1px solid transparent;cursor:pointer;text-transform:uppercase;transition:color .2s ease}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line-dark);padding:9px 11px;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);margin:5px 0}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;padding:14px 36px;font-weight:400;font-size:12px;letter-spacing:2.8px;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);transition:all .3s ease;background:transparent;font-family:var(--sans);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+.btn-gold{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn-gold:hover{background:var(--gold);color:var(--charcoal)}
+
+/* ---------- Pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .5s cubic-bezier(.22,.61,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:150px 0 130px;text-align:center}
+.hero-eyebrow{text-transform:uppercase;letter-spacing:4.5px;font-size:11px;color:var(--gold-dark);font-weight:400;margin-bottom:34px}
+.hero h1{font-size:clamp(48px,7.5vw,82px);letter-spacing:.5px;margin-bottom:18px;font-weight:500}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero .role{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,24px);color:var(--ink-soft);margin-bottom:0;font-weight:400}
+.hero .rule{margin:44px auto}
+.hero .lede{font-size:15.5px;color:var(--ink-soft);max-width:600px;margin:0 auto 46px;font-weight:300}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- Stats ---------- */
+.stats-band{background:var(--charcoal);color:var(--ivory)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:52px 0}
+.stat{text-align:center;border-left:1px solid rgba(247,245,240,.1)}
+.stat:first-child{border-left:none}
+.stat-num{font-family:var(--serif);font-size:32px;color:var(--ivory);font-weight:500}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:2.6px;color:rgba(247,245,240,.48);margin-top:8px;font-weight:400}
+
+/* ---------- Sections ---------- */
+.section{padding:116px 0}
+.section-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:620px;margin-bottom:68px}
+.section-head.centered{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{display:block;text-transform:uppercase;letter-spacing:4.5px;font-size:10.5px;color:var(--gold-dark);font-weight:400;margin-bottom:18px}
+.section-head h2{font-size:clamp(30px,3.8vw,42px);margin-bottom:18px;font-weight:500}
+.section-head h2 em{font-style:italic;font-weight:400}
+.section-head p{color:var(--ink-soft);font-size:15.5px;font-weight:300}
+.section-head .rule{margin-top:26px}
+.section-head.centered .rule{margin-top:26px}
+
+/* ---------- Cards ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{background:var(--paper);padding:38px 32px;transition:background .3s ease}
+.grid-4 .card:hover,.grid-3 .card:hover{background:#fbf9f4}
+.card.standalone{border:1px solid var(--line);border-radius:0}
+.card h3{font-size:21px;margin:0 0 12px;font-weight:600}
+.card p{color:var(--ink-soft);font-size:14.5px;font-weight:300}
+.card-num{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:2px;display:block;margin-bottom:20px}
+
+/* ---------- Projects ---------- */
+.project-card{padding:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--paper)}
+.project-banner{height:150px;background:var(--charcoal);display:flex;align-items:center;justify-content:center}
+.project-banner svg{width:52px;height:52px;stroke:rgba(247,245,240,.75)}
+.project-body{padding:34px 34px 38px;display:flex;flex-direction:column;flex:1}
+.project-type{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--gold-dark);font-weight:500}
+.project-body h3{font-size:23px;margin:14px 0 12px;font-weight:600}
+.project-body>p{font-size:14.6px;color:var(--ink-soft);margin-bottom:18px;font-weight:300}
+.project-points{list-style:none;margin-bottom:22px;flex:1}
+.project-points li{font-size:13.9px;color:var(--ink-soft);padding:10px 0 10px 20px;border-bottom:1px solid var(--line);position:relative;font-weight:300}
+.project-points li:last-child{border-bottom:none}
+.project-points li::before{content:"";position:absolute;left:2px;top:19px;width:5px;height:1px;background:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{font-size:10px;font-weight:400;letter-spacing:1.8px;color:var(--ink-soft);background:transparent;border:1px solid var(--line-dark);padding:6px 13px;border-radius:999px;text-transform:uppercase}
+
+/* ---------- Skills ---------- */
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pill{background:transparent;border:1px solid var(--line-dark);border-radius:999px;padding:10px 24px;font-size:13px;font-weight:300;letter-spacing:.8px;color:var(--ink);transition:border-color .25s ease}
+.pill:hover{border-color:var(--gold)}
+.skills-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill-block{background:var(--paper);padding:38px}
+.skill-block h3{font-size:20px;margin-bottom:22px;font-weight:600}
+.skill-block ul{list-style:none}
+.skill-block li{padding:9px 0;color:var(--ink-soft);font-size:14.4px;border-bottom:1px solid var(--line);font-weight:300}
+.skill-block li:last-child{border-bottom:none}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:start}
+.about-text h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:24px;font-weight:500}
+.about-text h2 em{font-style:italic;font-weight:400}
+.about-text p{color:var(--ink-soft);margin-bottom:18px;font-size:15.5px;font-weight:300}
+.about-text .rule{margin-top:30px}
+.fact-card{background:var(--charcoal);color:var(--ivory);padding:42px 38px;position:sticky;top:112px}
+.fact-card h3{color:rgba(247,245,240,.5);font-size:11px;letter-spacing:3.4px;text-transform:uppercase;margin-bottom:8px;font-family:var(--sans);font-weight:400}
+.fact-card .rule{margin-bottom:22px}
+.fact-card ul{list-style:none}
+.fact-card li{padding:15px 0;border-bottom:1px solid rgba(247,245,240,.1);font-size:13.8px;color:rgba(247,245,240,.82);font-weight:300}
+.fact-card li:last-child{border-bottom:none}
+.fact-card li b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2.6px;margin-bottom:5px;font-weight:500}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:44px;border-left:1px solid var(--line-dark)}
+.timeline-item{position:relative;padding-bottom:56px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-48px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.timeline-meta{font-size:10.5px;text-transform:uppercase;letter-spacing:3px;color:var(--gold-dark);font-weight:500;margin-bottom:10px}
+.timeline-item h3{font-size:25px;margin-bottom:5px;font-weight:600}
+.timeline-org{color:var(--ink-soft);margin-bottom:14px;font-style:italic;font-family:var(--serif);font-size:17px;font-weight:400}
+.timeline-item ul{margin-left:17px;color:var(--ink-soft);font-size:14.6px;font-weight:300}
+.timeline-item ul li{margin-bottom:10px}
+
+/* ---------- Certificates ---------- */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cert{background:var(--paper);border:1px solid var(--line);padding:30px 28px;transition:border-color .3s ease}
+.cert:hover{border-color:var(--gold)}
+.cert h4{font-size:19px;margin-bottom:10px;font-weight:600}
+.cert span{font-size:10px;text-transform:uppercase;letter-spacing:2.4px;color:var(--gold-dark);font-weight:500}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:var(--charcoal);color:var(--ivory);text-align:center;padding:110px 0}
+.cta-band .rule{margin-bottom:36px;background:var(--gold)}
+.cta-band h2{color:var(--ivory);font-size:clamp(28px,3.6vw,40px);margin-bottom:18px;font-weight:500}
+.cta-band h2 em{font-style:italic;font-weight:400}
+.cta-band p{color:rgba(247,245,240,.6);max-width:540px;margin:0 auto 40px;font-weight:300;font-size:15.5px}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
+.contact-item{display:flex;gap:22px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--line)}
+.contact-item:first-of-type{padding-top:8px}
+.contact-item:last-child{border-bottom:none}
+.contact-icon{width:46px;height:46px;flex:none;border:1px solid var(--line-dark);display:flex;align-items:center;justify-content:center}
+.contact-icon svg{width:18px;height:18px;stroke:var(--gold-dark)}
+.contact-item h4{font-size:18px;margin-bottom:2px;font-weight:600}
+.contact-item p,.contact-item a{color:var(--ink-soft);font-size:14px;word-break:break-word;font-weight:300}
+.form-card{background:var(--paper);border:1px solid var(--line);padding:46px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:22px}
+.form-group label{display:block;font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:2.6px;color:var(--ink-soft);margin-bottom:9px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:13px 0;border:none;border-bottom:1px solid var(--line-dark);font-family:var(--sans);font-size:15px;font-weight:300;color:var(--ink);background:transparent;border-radius:0}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-bottom-color:var(--gold)}
+.form-note{font-size:12.5px;color:var(--ink-soft);margin-top:16px;font-weight:300}
+
+/* ---------- Page banner ---------- */
+.page-banner{background:var(--charcoal);color:var(--ivory);padding:104px 0;text-align:center}
+.page-banner .kicker{color:rgba(247,245,240,.45)}
+.page-banner h1{color:var(--ivory);font-size:clamp(36px,5.2vw,56px);margin-bottom:16px;font-weight:500}
+.page-banner h1 em{font-style:italic;font-weight:400}
+.page-banner p{color:rgba(247,245,240,.6);max-width:560px;margin:0 auto;font-size:15.5px;font-weight:300}
+.page-banner .rule{margin-top:36px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--charcoal);color:rgba(247,245,240,.65);padding:76px 0 32px;border-top:1px solid rgba(168,137,78,.4)}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.site-footer h4{color:rgba(247,245,240,.45);font-size:11px;text-transform:uppercase;letter-spacing:3px;margin-bottom:20px;font-family:var(--sans);font-weight:400}
+.site-footer p{font-size:13.6px;font-weight:300}
+.site-footer ul{list-style:none}
+.site-footer ul li{margin-bottom:11px}
+.site-footer a{color:rgba(247,245,240,.65);font-size:13.6px;cursor:pointer;font-weight:300}
+.site-footer a:hover{color:var(--ivory)}
+.footer-bottom{border-top:1px solid rgba(247,245,240,.1);padding-top:28px;font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:rgba(247,245,240,.4);letter-spacing:1.4px}
+.footer-brand{font-family:var(--serif);font-size:24px;color:var(--ivory);margin-bottom:14px;font-weight:500}
+.footer-brand em{font-style:italic;font-weight:400}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.page.active{animation:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:940px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.cert-grid{grid-template-columns:1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .fact-card{position:static}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:34px 0;padding:40px 0}
+  .stat{border-left:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .section{padding:88px 0}
+}
+@media(max-width:620px){
+  .grid-4,.grid-2,.skills-cols,.form-row,.footer-grid{grid-template-columns:1fr}
+  .section{padding:72px 0}
+  .hero{padding:100px 0 84px}
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:82px;left:0;right:0;background:var(--ivory);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 0}
+  .nav-links.open{display:flex}
+  .nav-links li{padding:0 30px}
+  .nav-links a{display:block;padding:15px 0;border-bottom:none}
+  .nav-links a.active{border-bottom:none;color:var(--gold-dark)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <button class="brand" onclick="go('home')">
+      <span class="brand-mark">PS</span>
+      <span>
+        <span class="brand-name">Parampreet Singh</span><br/>
+        <span class="brand-role">Data Analyst</span>
+      </span>
+    </button>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a data-nav="home" onclick="go('home')">Home</a></li>
+      <li><a data-nav="about" onclick="go('about')">About</a></li>
+      <li><a data-nav="projects" onclick="go('projects')">Projects</a></li>
+      <li><a data-nav="experience" onclick="go('experience')">Experience</a></li>
+      <li><a data-nav="contact" onclick="go('contact')">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= PAGE: HOME ================= -->
+<section class="page" id="page-home">
+
+  <div class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Data Analyst · Punjab, India</p>
+      <h1>Parampreet <em>Singh</em></h1>
+      <p class="role">From raw data to decisions that matter.</p>
+      <div class="rule center"></div>
+      <p class="lede">
+        Computer Science (AI &amp; ML) graduate with hands-on experience in data analysis, cleaning and
+        exploratory analysis using <strong>Python</strong> and <strong>SQL</strong>. I turn messy, unstructured
+        datasets into clear, actionable insights — and I've designed real relational databases powering
+        college management systems.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" onclick="go('projects')">View My Work</a>
+        <a class="btn btn-ghost" onclick="go('contact')">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="container stats-grid">
+      <div class="stat"><div class="stat-num">6.81</div><div class="stat-label">CGPA · B.E. CSE</div></div>
+      <div class="stat"><div class="stat-num">92.2%</div><div class="stat-label">Senior Secondary</div></div>
+      <div class="stat"><div class="stat-num">95.4%</div><div class="stat-label">Secondary (PSEB)</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Certifications</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="kicker">What I Do</span>
+        <h2>Analytics, from raw data to clear answers</h2>
+        <p>Every dataset has a story. Here's how I find it and make it useful.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal">
+          <span class="card-num">01</span>
+          <h3>Data Cleaning &amp; EDA</h3>
+          <p>Turning raw, unstructured data into analysis-ready datasets with Pandas and NumPy.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">02</span>
+          <h3>Visualisation</h3>
+          <p>Matplotlib, Seaborn, Power BI &amp; Tableau — charts that communicate, not decorate.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">03</span>
+          <h3>Predictive Modelling</h3>
+          <p>Regression &amp; classification with Scikit-learn, with rigorous model evaluation.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">04</span>
+          <h3>Database Design</h3>
+          <p>Relational schemas built for real systems — LMS, attendance, leave &amp; medical modules.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Featured Work</span>
+        <h2>Selected projects</h2>
+        <p>Two projects that show how I think: structured analysis, clear documentation, business-ready findings.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="grid-2">
+        <div class="project-card reveal">
+          <div class="project-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z" stroke-opacity=".5"/><circle cx="12" cy="12" r="3.4"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-type">Python · EDA</span>
+            <h3>Social Media Engagement Analysis</h3>
+            <p>Analysed engagement data end-to-end to answer business questions and surface trends.</p>
+            <ul class="project-points">
+              <li>Collected, cleaned &amp; analysed engagement data with Pandas</li>
+              <li>EDA + Matplotlib/Seaborn visualisations tracking behaviour over time</li>
+              <li>Fully documented, reproducible Jupyter Notebook</li>
+            </ul>
+            <div class="tags"><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Jupyter</span></div>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M12 21c4 0 7-3 7-7 0-5-7-11-7-11S5 9 5 14c0 4 3 7 7 7z"/><path d="M12 21v-8M12 13l-3-3M12 11l3-3"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-type">Python · Machine Learning</span>
+            <h3>Plant Disease Classification</h3>
+            <p>Model-ready data pipeline and classifier on a large public Kaggle dataset.</p>
+            <ul class="project-points">
+              <li>Cleaned, preprocessed &amp; transformed a large Kaggle dataset</li>
+              <li>Scikit-learn classifier evaluated on accuracy, precision, recall &amp; F1</li>
+              <li>Same methodology applies to churn / dropout prediction</li>
+            </ul>
+            <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Classification</span><span class="tag">Kaggle</span><span class="tag">Feature Engineering</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:52px">
+        <a class="btn btn-dark" onclick="go('projects')">See All Projects</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="kicker">Toolkit</span>
+        <h2>Languages, libraries &amp; platforms</h2>
+      </div>
+      <div class="pills reveal">
+        <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Pandas</span>
+        <span class="pill">NumPy</span><span class="pill">Scikit-learn</span><span class="pill">Matplotlib</span>
+        <span class="pill">Seaborn</span><span class="pill">Power BI</span><span class="pill">Tableau</span>
+        <span class="pill">Excel</span><span class="pill">Jupyter Notebook</span><span class="pill">Google Colab</span>
+        <span class="pill">Relational Databases</span><span class="pill">Kaggle</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container reveal">
+      <div class="rule center"></div>
+      <h2>Looking for a data analyst who delivers clarity?</h2>
+      <p>I'm actively seeking Data Analyst roles — especially where data improves education and institutions.</p>
+      <a class="btn btn-gold" onclick="go('contact')">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE: ABOUT ================= -->
+<section class="page" id="page-about">
+  <div class="page-banner">
+    <div class="container">
+      <span class="kicker">The Story</span>
+      <h1>About Me</h1>
+      <p>The story behind the analysis — who I am, what I know, and how I work.</p>
+      <div class="rule center"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container about-grid">
+      <div class="about-text reveal">
+        <span class="kicker">My Story</span>
+        <h2>Analytical by training, meticulous by habit</h2>
+        <p>
+          I'm a Computer Science Engineering graduate specialising in <strong>Artificial Intelligence &amp;
+          Machine Learning</strong> (in collaboration with IBM) at Chandigarh University. My focus is
+          practical, honest analytics: taking raw, unstructured datasets and transforming them into
+          clear, actionable insights through structured analysis, visualisation and well-documented reporting.
+        </p>
+        <p>
+          Beyond analysis, I've worked on the <strong>data foundations of real systems</strong> — designing
+          and managing relational databases for a college management platform covering attendance, leave
+          management, medical records and LMS modules. That experience taught me how institutional data
+          actually flows, and how to make it reliable from requirements through deployment.
+        </p>
+        <p>
+          I'm now seeking a <strong>Data Analyst role</strong> where I can apply my analytical and technical
+          skills toward data-driven decision-making — with a particular interest in the education sector,
+          where I understand the data systems (LMS, SIS) from the inside.
+        </p>
+        <div class="rule"></div>
+        <p style="margin-top:32px">
+          <a class="btn btn-dark" onclick="go('projects')">See My Projects</a>
+          <a class="btn btn-ghost" style="margin-left:12px" onclick="go('contact')">Contact Me</a>
+        </p>
+      </div>
+      <div class="fact-card reveal">
+        <h3>Quick Facts</h3>
+        <div class="rule light"></div>
+        <ul>
+          <li><b>Education</b>B.E. CSE (AI &amp; ML, IBM Collaboration), Chandigarh University, 2022–2026</li>
+          <li><b>Focus</b>Data Analysis · EDA · SQL · Dashboards · Database Design</li>
+          <li><b>Domain Interest</b>Education technology, LMS &amp; institutional data systems</li>
+          <li><b>Location</b>Punjab, India — open to remote &amp; relocation</li>
+          <li><b>Open To</b>Full-time Data Analyst roles, internships &amp; freelance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="kicker">Capabilities</span>
+        <h2>Skills in detail</h2>
+      </div>
+      <div class="skills-cols">
+        <div class="skill-block reveal">
+          <h3>Programming &amp; Querying</h3>
+          <ul>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Scikit-learn</li>
+          </ul>
+        </div>
+        <div class="skill-block reveal">
+          <h3>Data Analysis</h3>
+          <ul>
+            <li>Data Cleaning &amp; Preprocessing</li>
+            <li>Exploratory Data Analysis (EDA)</li>
+            <li>Data Visualisation (Matplotlib, Seaborn, Power BI, Tableau)</li>
+            <li>Statistical Analysis</li>
+            <li>Regression &amp; Classification Modelling</li>
+            <li>Feature Engineering &amp; Model Evaluation</li>
+            <li>Dashboard Creation &amp; Reporting</li>
+          </ul>
+        </div>
+        <div class="skill-block reveal">
+          <h3>Tools &amp; Platforms</h3>
+          <ul>
+            <li>Jupyter Notebook &amp; Google Colab</li>
+            <li>Power BI</li>
+            <li>Excel</li>
+            <li>Relational Databases</li>
+            <li>Kaggle &amp; Open Government Data</li>
+          </ul>
+        </div>
+        <div class="skill-block reveal">
+          <h3>Soft Skills</h3>
+          <ul>
+            <li>Analytical Thinking</li>
+            <li>Problem-Solving</li>
+            <li>Stakeholder Collaboration</li>
+            <li>Technical Documentation</li>
+            <li>Communication (Written &amp; Spoken English)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="kicker">How I Work</span>
+        <h2>A disciplined approach to every dataset</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal">
+          <span class="card-num">I</span>
+          <h3>Understand &amp; Clean</h3>
+          <p>Start with the business question, then structure and clean the data until it can be trusted.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">II</span>
+          <h3>Analyse &amp; Visualise</h3>
+          <p>EDA, statistical analysis and modelling — with visualisations that make patterns obvious.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">III</span>
+          <h3>Document &amp; Deliver</h3>
+          <p>Reproducible notebooks and clear reports — findings non-technical stakeholders can act on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container reveal">
+      <div class="rule center"></div>
+      <h2>Want to see this discipline applied to your data?</h2>
+      <p>Explore my projects or reach out directly — I respond quickly.</p>
+      <a class="btn btn-gold" onclick="go('contact')">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE: PROJECTS ================= -->
+<section class="page" id="page-projects">
+  <div class="page-banner">
+    <div class="container">
+      <span class="kicker">Portfolio</span>
+      <h1>My Projects</h1>
+      <p>Structured analysis, reproducible workflows and findings built to be acted on.</p>
+      <div class="rule center"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="project-card reveal">
+          <div class="project-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z" stroke-opacity=".5"/><circle cx="12" cy="12" r="3.4"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-type">Python · Exploratory Analysis</span>
+            <h3>Social Media Engagement Analysis</h3>
+            <p>An end-to-end analysis of social media engagement data, built to answer business-oriented questions and identify key trends and patterns.</p>
+            <ul class="project-points">
+              <li>Collected, cleaned &amp; analysed engagement data using Python (Pandas)</li>
+              <li>Performed EDA and built visualisations (Matplotlib/Seaborn) to track engagement metrics and user behaviour over time</li>
+              <li>Translated raw data into clear, actionable insights for decision-making</li>
+              <li>Documented the complete workflow in Jupyter Notebook for reproducibility — findings presented to non-technical stakeholders</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Jupyter</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M12 21c4 0 7-3 7-7 0-5-7-11-7-11S5 9 5 14c0 4 3 7 7 7z"/><path d="M12 21v-8M12 13l-3-3M12 11l3-3"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-type">Python · Classification</span>
+            <h3>Plant Disease Classification — Kaggle</h3>
+            <p>A complete machine-learning pipeline on a large public Kaggle dataset — from raw data to an evaluated classifier.</p>
+            <ul class="project-points">
+              <li>Cleaned, preprocessed &amp; transformed the dataset using structured data-preparation techniques in Jupyter Notebook</li>
+              <li>Built and evaluated a classification model with Scikit-learn using accuracy, precision, recall and F1-score</li>
+              <li>Applied the same predictive methodology used in churn and dropout prediction tasks</li>
+              <li>Documented the full experimentation workflow, following data science best practices</li>
+            </ul>
+            <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Classification</span><span class="tag">Feature Engineering</span><span class="tag">Model Evaluation</span><span class="tag">Kaggle</span></div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-type">SQL · Database Design</span>
+            <h3>College Management Platform Databases</h3>
+            <p>Freelance work designing the relational backbone of an education platform — real institutional data, real users.</p>
+            <ul class="project-points">
+              <li>Designed &amp; managed relational databases covering attendance, leave management, medical records and LMS modules</li>
+              <li>Hands-on experience with institutional/educational data systems comparable to LMS and SIS platforms</li>
+              <li>Collaborated with stakeholders to implement reliable backend data workflows</li>
+              <li>Contributed from requirements gathering through deployment</li>
+            </ul>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">Relational Design</span><span class="tag">LMS</span><span class="tag">Education Data</span></div>
+          </div>
+        </div>
+
+        <div class="card standalone reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+          <span class="kicker" style="margin-bottom:14px">More On The Way</span>
+          <h3 style="font-size:25px;margin-bottom:14px;font-weight:600">Currently exploring open government data &amp; new Kaggle datasets</h3>
+          <p style="color:var(--ink-soft);margin-bottom:28px;font-weight:300">New analyses and dashboards are added regularly. Ask me for the latest notebooks, or connect on GitHub/Kaggle.</p>
+          <a class="btn btn-ghost" onclick="go('contact')">Request My Notebooks</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container reveal">
+      <div class="rule center"></div>
+      <h2>Want a walkthrough of any project?</h2>
+      <p>I'm happy to explain the data, the method and what I'd improve next time.</p>
+      <a class="btn btn-gold" onclick="go('contact')">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE: EXPERIENCE ================= -->
+<section class="page" id="page-experience">
+  <div class="page-banner">
+    <div class="container">
+      <span class="kicker">Journey</span>
+      <h1>Experience &amp; Education</h1>
+      <p>Real project delivery, a strong academic record, and continuous learning.</p>
+      <div class="rule center"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Career</span>
+        <h2>Work experience</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <p class="timeline-meta">Contract</p>
+          <h3>Freelance Database Developer</h3>
+          <p class="timeline-org">College Management Platform</p>
+          <ul>
+            <li>Designed and managed relational databases for a college management platform — covering attendance, leave management, medical records, and LMS modules — gaining direct, hands-on experience with institutional/educational data systems comparable to LMS and SIS platforms.</li>
+            <li>Collaborated with stakeholders to implement reliable backend data workflows for an education-focused platform, contributing to real-world project delivery from requirements through deployment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Background</span>
+        <h2>Education</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <p class="timeline-meta">2022 — 2026</p>
+          <h3>Bachelor of Engineering — Computer Science (Honours)</h3>
+          <p class="timeline-org">Chandigarh University · Specialization in AI &amp; ML (IBM Collaboration) · CGPA: 6.81/10</p>
+          <ul>
+            <li>Specialisation in Artificial Intelligence &amp; Machine Learning, delivered in collaboration with IBM.</li>
+            <li>Coursework covers data analysis, machine learning, databases and software engineering fundamentals.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <p class="timeline-meta">2021</p>
+          <h3>Senior Secondary (PSEB)</h3>
+          <p class="timeline-org">Punjab School Education Board — Score: 92.2%</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <p class="timeline-meta">2019</p>
+          <h3>Secondary (PSEB)</h3>
+          <p class="timeline-org">Punjab School Education Board — Score: 95.38%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Credentials</span>
+        <h2>Certifications</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="cert-grid reveal">
+        <div class="cert"><span>IBM</span><h4>Python for Data Science, AI and Development</h4></div>
+        <div class="cert"><span>Certification</span><h4>Applied Machine Learning in Python</h4></div>
+        <div class="cert"><span>Certification</span><h4>Advanced Credit Program in Artificial Intelligence</h4></div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:90px">
+        <span class="kicker">Beyond The Desk</span>
+        <h2>Leadership &amp; activities</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card standalone">
+          <h3 style="margin-bottom:12px">AI/ML Project Lead — Chandigarh University</h3>
+          <p>Led AI/ML projects involving classification, data analysis, and model development — coordinating team members from idea to evaluated model.</p>
+        </div>
+        <div class="card standalone">
+          <h3 style="margin-bottom:12px">Event Organizer — Cultural Fest</h3>
+          <p>Managed event planning, logistics, and coordination for 100+ attendees at Chandigarh University's cultural fest.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container reveal">
+      <div class="rule center"></div>
+      <h2>Ready to bring this to your team?</h2>
+      <p>Request my full CV or reach out to discuss how I can contribute.</p>
+      <a class="btn btn-gold" onclick="go('contact')">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE: CONTACT ================= -->
+<section class="page" id="page-contact">
+  <div class="page-banner">
+    <div class="container">
+      <span class="kicker">Say Hello</span>
+      <h1>Get in Touch</h1>
+      <p>Open to Data Analyst roles, internships and freelance analytics work.</p>
+      <div class="rule center"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="kicker">Contact Details</span>
+        <h2 style="font-size:32px;margin:4px 0 16px;font-weight:500">Let's talk data</h2>
+        <p style="color:var(--ink-soft);margin-bottom:24px;font-weight:300">
+          Whether it's a role, an internship, or a project — send a message and I'll get back to you within 24 hours.
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><h4>Email</h4><a href="/cdn-cgi/l/email-protection#2959485b4844595b4c4c5d5a40474e41191a191a694e44484045074a4644"><span class="__cf_email__" data-cfemail="3c4c5d4e5d514c4e5959484f55525b540c0f0c0f7c5b515d5550125f5351">[email&#160;protected]</span></a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 2z"/></svg></div>
+          <div><h4>Phone</h4><a href="tel:+918437287588">+91 84372 87588</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3"/></svg></div>
+          <div><h4>LinkedIn</h4><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/parampreet-singh</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></div>
+          <div><h4>GitHub</h4><a href="https://github.com/" target="_blank" rel="noopener">github.com/parampreet-singh</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><h4>Location</h4><p>Punjab, India — open to remote &amp; relocation</p></div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h2 style="font-size:27px;margin-bottom:28px;font-weight:500">Send a message</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required/></div>
+            <div class="form-group"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com" required/></div>
+          </div>
+          <div class="form-group">
+            <label for="topic">I'm reaching out about</label>
+            <select id="topic">
+              <option>A full-time Data Analyst role</option>
+              <option>An internship</option>
+              <option>A freelance / consulting project</option>
+              <option>One of my projects</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Tell me a little about the role or project…" required></textarea></div>
+          <button type="submit" class="btn btn-dark" style="width:100%">Send Message</button>
+          <p class="form-note" id="form-status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Parampreet Singh</div>
+        <p>Data Analyst — turning raw, unstructured data into clear, actionable insights with Python, SQL and modern BI tools.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a onclick="go('home')">Home</a></li>
+          <li><a onclick="go('about')">About</a></li>
+          <li><a onclick="go('projects')">Projects</a></li>
+          <li><a onclick="go('experience')">Experience</a></li>
+          <li><a onclick="go('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="/cdn-cgi/l/email-protection#4434253625293436212130372d2a232c74777477042329252d286a272b29"><span class="__cf_email__" data-cfemail="f888998a9995888a9d9d8c8b91969f90c8cbc8cbb89f95999194d69b9795">[email&#160;protected]</span></a></li>
+          <li><a href="tel:+918437287588">+91 84372 87588</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Parampreet Singh. All rights reserved.</span>
+      <span>Punjab, India</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ---------- Page routing (single file, multiple pages) ---------- */
+const pageTitles = {
+  home: 'Parampreet Singh — Data Analyst',
+  about: 'About — Parampreet Singh, Data Analyst',
+  projects: 'Projects — Parampreet Singh, Data Analyst',
+  experience: 'Experience & Education — Parampreet Singh',
+  contact: 'Contact — Parampreet Singh, Data Analyst'
+};
+function go(id){
+  const target = document.getElementById('page-' + id) || document.getElementById('page-home');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(a =>
+    a.classList.toggle('active', a.dataset.nav === (target.id === 'page-home' ? 'home' : target.id.replace('page-',''))));
+  document.title = pageTitles[target.id.replace('page-','')] || pageTitles.home;
+  history.replaceState(null, '', '#' + target.id.replace('page-',''));
+  window.scrollTo({top:0, behavior:'instant'});
+  document.querySelector('.nav-links')?.classList.remove('open');
+  requestAnimationFrame(observeReveals);
+}
+window.addEventListener('hashchange', () => go((location.hash || '#home').slice(1)));
+
+/* ---------- Scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, {threshold:.12});
+function observeReveals(){
+  document.querySelectorAll('.page.active .reveal:not(.visible)').forEach(el => io.observe(el));
+}
+
+/* ---------- Contact form → opens email client ---------- */
+document.getElementById('contact-form')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const topic = document.getElementById('topic').value;
+  const msg = document.getElementById('message').value.trim();
+  if (!name || !email || !msg){
+    document.getElementById('form-status').textContent = 'Please fill in your name, email and message.';
+    return;
+  }
+  const subject = encodeURIComponent('Portfolio inquiry: ' + topic);
+  const body = encodeURIComponent('Hi Parampreet,\n\n' + msg + '\n\n— ' + name + '\n' + email);
+  window.location.href = 'mailto:parampreetsingh0303@gmail.com?subject=' + subject + '&body=' + body;
+  document.getElementById('form-status').textContent = 'Opening your email app… (or write directly to parampreetsingh0303@gmail.com)';
+});
+
+/* ---------- Init ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+go((location.hash || '#home').slice(1));
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2a56b01fd6dfff6',t:'MTc4NjU5OTk3Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
